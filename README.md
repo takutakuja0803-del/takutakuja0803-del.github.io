@@ -20,6 +20,8 @@ JavaScript or a runtime JSON request to see app information.
 4. Set `status` to `Released`, `Pre-release`, `In Development`, or `Unconfirmed`. `Released` requires a verified `appStoreUrl`; all other statuses require `null`. Update `appStoreName` and `availabilityDetails` when applicable. Never invent release or privacy details.
 5. Run `python3 scripts/build_apps.py`, then `python3 scripts/build_apps.py --check`. Commit both `data/apps.json` and the generated HTML after reviewing the diff. Do not edit content between `APP_REGISTRY` markers by hand; it will be regenerated.
 
+For Support and Privacy pages only, set both `detailUrl` and `icon` to `null` and all three visibility flags to `false`. Both pages are still validated.
+
 Privacy text must reflect the app's real collection, storage, sharing, SDK,
 analytics, and retention practices. If any are unverified, say so clearly and
 confirm them with the developer or operator before release. Never copy

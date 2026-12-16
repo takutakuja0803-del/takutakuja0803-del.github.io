@@ -87,6 +87,28 @@
       "showOnProjects": true,
       "featuredOnHome": false,
       "order": 3
+    },
+    {
+      "id": "add",
+      "name": "ADD",
+      "shortDescription": "A tap game with collectible items and world rankings.",
+      "metaDescription": "Support and privacy information for ADD.",
+      "icon": null,
+      "ownership": "first-party",
+      "operator": "TAKUMI Lab",
+      "supportOwner": "TAKUMI Lab",
+      "supportContact": "mailto:takutakuja0803@gmail.com",
+      "privacyOwner": "TAKUMI Lab",
+      "status": "Pre-release",
+      "category": "Game",
+      "appStoreUrl": null,
+      "detailUrl": null,
+      "supportUrl": "add/support.html",
+      "privacyUrl": "add/privacy.html",
+      "showOnHome": false,
+      "showOnProjects": false,
+      "featuredOnHome": false,
+      "order": 4
     }
   ]
 }

@@ -93,8 +93,12 @@ def validate_registry(data):
         contact = urlsplit(app["supportContact"])
         if contact.scheme not in ("mailto", "https") or (contact.scheme == "mailto" and not contact.path) or (contact.scheme == "https" and not contact.netloc):
             fail(f"{app_id}: supportContact must be mailto: or HTTPS")
-        for field in ("icon", "detailUrl"):
-            local_file(app[field], f"{app_id}.{field}")
+        if app["detailUrl"] is None:
+            if app["icon"] is not None or any(app[k] for k in ("showOnHome", "showOnProjects", "featuredOnHome")):
+                fail(f"{app_id}: support-only entries require null icon and no listings")
+        else:
+            for field in ("icon", "detailUrl"):
+                local_file(app[field], f"{app_id}.{field}")
         for field in ("supportUrl", "privacyUrl"):
             page_url(app[field], f"{app_id}.{field}")
         support_page = page_url(app["supportUrl"], f"{app_id}.supportUrl")
@@ -111,6 +115,8 @@ def validate_registry(data):
             support_link = relative_url(app["privacyUrl"], app["supportUrl"])
             if f'href="{support_link}"' not in privacy_page.read_text(encoding='utf-8'):
                 fail(f"{app_id}: Privacy page must link to its Support page")
+        if app["detailUrl"] is None:
+            continue
         if app["detailUrl"] in details:
             fail(f"Duplicate detailUrl: {app['detailUrl']}")
         details.add(app["detailUrl"])
@@ -285,6 +291,8 @@ def render_pages(apps, site_url):
     result[projects] = text
 
     for app in apps:
+        if app['detailUrl'] is None:
+            continue
         path = ROOT / app['detailUrl']
         text = path.read_text(encoding='utf-8')
         fragments = {
