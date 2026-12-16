@@ -91,24 +91,25 @@
     {
       "id": "add",
       "name": "ADD",
-      "shortDescription": "A tap game with collectible items and world rankings.",
-      "metaDescription": "Support and privacy information for ADD.",
-      "icon": null,
+      "shortDescription": "Tap to raise your count, discover events and collect items. Compare your progress in the world rankings.",
+      "metaDescription": "ADD is a tap game by TAKUMI Lab with collectible items, surprise events and daily and all-time world rankings.",
+      "icon": "add-icon.png",
       "ownership": "first-party",
       "operator": "TAKUMI Lab",
       "supportOwner": "TAKUMI Lab",
       "supportContact": "mailto:takutakuja0803@gmail.com",
       "privacyOwner": "TAKUMI Lab",
       "status": "Pre-release",
-      "category": "Game",
+      "category": "iOS Game",
       "appStoreUrl": null,
-      "detailUrl": null,
+      "detailUrl": "add/index.html",
       "supportUrl": "add/support.html",
       "privacyUrl": "add/privacy.html",
-      "showOnHome": false,
-      "showOnProjects": false,
+      "showOnHome": true,
+      "showOnProjects": true,
       "featuredOnHome": false,
-      "order": 4
+      "order": 4,
+      "projectDescription": "Tap to raise your count, discover events and collect items. Compare your progress in the world rankings."
     }
   ]
 }
